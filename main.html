@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            background: #f5f5f5;
+        }
+        .container1{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .container1 h1{
+            font-size: 3rem;
+            color: #333;
+        }
+        .slash{
+            width: 100px;
+            height: 5px;
+            background: teal;
+            margin: 20px 0;
+        }
+        .container2{
+            width: 400px;
+            background: #fff;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .container2 img{
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border:teal 2px solid;
+            object-fit: cover; /* Added to keep images looking nice */
+        }
+        .container2 h1{
+            margin: 10px 0;
+            font-size: 1.5rem;
+            color: #333;
+            text-transform: uppercase;
+        }
+        .container2 p{
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        .btns{
+            margin-top: 20px;
+        }
+        button{
+            background: teal;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover{
+            background: #006666;
+            transition: 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container1">
+        <h1>Our Review</h1>
+        <div class="slash"></div>
+        <div class="container2">
+            <img src="person.png" alt="quote" class="quote">
+            <h1>SWAN SMITH</h1>
+            <p>Web Developer</p>
+            <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+                Tempore ea modi, beatae veniam earum officiis dolorem
+                 perspiciatis cum culpa commodi vel ullam quas consequuntur!
+                 Rem, voluptatum. 
+            </p>
+            <div class="btns">
+                <button type="button" aria-label="previous"><i class="fa-solid fa-arrow-left-long"></i></button>
+                <button type="button" aria-label="next"><i class="fa-solid fa-arrow-right-long"></i></button>
+            </div>
+            <!-- Added an ID here to easily select it in JavaScript -->
+            <button id="surprise-btn" type="button">Surprise Me</button>
+        </div>
+    </div>
+    <script>
+        // 1. Define the data globally so all functions can access it
+        const reviews = [
+            {
+                img: 'person.png',
+                name: 'SWAN SMITH',
+                job: 'Web Developer',
+                info: 'Lorem ipsum dolor, sit amet consectetur adipisicing elit. Tempore ea modi, beatae veniam earum officiis dolorem perspiciatis cum culpa commodi vel ullam quas consequuntur! Rem, voluptatum.'
+            },
+            {
+                img: 'person2.png',
+                name: 'JANE DOE',
+                job: 'Graphic Designer',
+                info: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum.'
+            },
+            {
+                img: 'person3.png',
+                name: 'JINX',
+                job: 'Software Engineer',
+                info: 'Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.'
+            },
+            {
+                img: 'person4.png',
+                name: 'ZINEB',
+                job: 'Data Analytics',
+                info: 'Donec rutrum congue leo eget malesuada. Nulla quis lorem ut libero malesuada feugiat.'
+            }
+        ];
+
+        // 2. Select DOM elements
+        const img = document.querySelector('.container2 img');
+        const name = document.querySelector('.container2 h1');
+        const job = document.querySelector('.container2 p:nth-of-type(1)');
+        const info = document.querySelector('.container2 p:nth-of-type(2)');
+        
+        const leftBtn = document.querySelector('.btns button:nth-of-type(1)');
+        const rightBtn = document.querySelector('.btns button:nth-of-type(2)');
+        const surpriseBtn = document.getElementById('surprise-btn');
+
+        // 3. Keep track of the current review being displayed
+        let currentItem = 0;
+
+        // 4. Create a function that actually updates the HTML
+        function showPerson(personIndex) {
+            const item = reviews[personIndex];
+            img.src = item.img;
+            name.textContent = item.name;
+            job.textContent = item.job;
+            info.textContent = item.info;
+        }
+
+        // 5. Add event listeners to the buttons
+        rightBtn.addEventListener('click', () => {
+            currentItem++;
+            // If we go past the last person, loop back to the first (0)
+            if (currentItem > reviews.length - 1) {
+                currentItem = 0;
+            }
+            showPerson(currentItem);
+        });
+
+        leftBtn.addEventListener('click', () => {
+            currentItem--;
+            // If we go past the first person, loop back to the last
+            if (currentItem < 0) {
+                currentItem = reviews.length - 1;
+            }
+            showPerson(currentItem);
+        });
+
+        surpriseBtn.addEventListener('click', () => {
+            // Generate a random number between 0 and the length of the array
+            currentItem = Math.floor(Math.random() * reviews.length);
+            showPerson(currentItem);
+        });
+    </script>
+</body>
+</html>
